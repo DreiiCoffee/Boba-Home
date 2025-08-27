@@ -1,0 +1,1015 @@
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced navigation bar */
+.topnav {
+  display: flex;
+  justify-content: space-between; /* spread logo, nav, and optional buttons */
+  align-items: center;
+  background-color: #df6e3a;
+  padding: 3px 20px;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+
+  position: fixed; /* makes it stick */
+  top: 5px; /* sticks it to the top */
+  left: 0;
+  right: 0;
+  width: 100%; /* full width across screen */
+  z-index: 1000; /* keeps it above other content */
+}
+
+/* Logo always sticks left */
+.logo-text {
+  font-family: "Brush Script MT", cursive;
+  font-size: 36px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Nav links container centered */
+.nav-links {
+  display: flex;
+  justify-content: center; /* centers inside flex space */
+  flex: 1; /* takes available middle space */
+  gap: 20px; /* space between links */
+}
+
+/* Style the navigation links */
+.topnav a {
+  font-family: "Arial", sans-serif;
+  color: #fff;
+  text-align: center;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover effect */
+.topnav a:hover {
+  background-color: #ffe365;
+  color: #000;
+}
+
+/* Active link */
+.topnav a.active {
+  background-color: #ec8656;
+  color: white;
+}
+
+.BobaImage {
+  float: left;
+  size: 80px;
+  margin: 30px;
+  top: 100px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Enhanced BobasHomeText Section */
+.BobasHomeText {
+  height: 100vh; /* Change min-height to height */
+  margin: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 5rem; /* Adjust padding to remove gaps */
+  position: relative;
+  overflow: hidden;
+}
+
+.BobasHomeText .section-content {
+  max-width: 550px;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease-out;
+}
+
+.Hook {
+  font-family: "Dancing Script", cursive;
+  font-size: 4rem;
+  color: white;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  background: linear-gradient(45deg, #fff, #ffe8c5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.Subtitle {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #fff8e1;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.Description {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.3rem;
+  color: #fff8e1;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  max-width: 90%;
+}
+
+.button-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+button.ButtonOrder {
+  border-radius: 25px;
+  padding: 1rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  background: linear-gradient(45deg, #ff6b35, #e25822);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(226, 88, 34, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button.ButtonOrder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+button.ButtonOrder:hover::before {
+  left: 100%;
+}
+
+button.ButtonOrder:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(226, 88, 34, 0.4);
+  background: linear-gradient(45deg, lch(55.34% 75.75 47.32), #ff6b35);
+}
+
+button.ButtonContact {
+  border-radius: 25px;
+  padding: 1rem 2.5rem;
+  border: 2px solid white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  background: transparent;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button.ButtonContact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+button.ButtonContact:hover::before {
+  left: 100%;
+}
+
+button.ButtonContact:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .BobasHomeText {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .Hook {
+    font-size: 3rem;
+  }
+
+  .Subtitle {
+    font-size: 1.8rem;
+  }
+
+  .Description {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+
+  .button-container {
+    justify-content: center;
+  }
+
+  button.ButtonOrder,
+  button.ButtonContact {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+/* Whole second page */
+.second-page {
+  background-color: #ff884d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: flex-start; /* stick to top */
+  padding-top: 20px;
+}
+
+/* Card */
+.menu-card {
+  background: linear-gradient(45deg, #ffffff, #f84c08);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 800px; /* distance from top */
+  left: 30px; /* distance from left */
+}
+
+/* Image */
+.menu-card img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content .highlight {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content .price {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card2 {
+  background: linear-gradient(45deg, #ffffff, #693800);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 800px; /* distance from top */
+  left: 430px; /* distance from left */
+}
+
+.menu-card2 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content2 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content2 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content2 .highlight2 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content2 .price2 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card3 {
+  background: linear-gradient(45deg, #ffffff, #9b6528);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 800px; /* distance from top */
+  left: 830px; /* distance from left */
+}
+
+.menu-card3 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content3 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content3 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content3 .highlight3 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content3 .price3 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card4 {
+  background: linear-gradient(45deg, #ff941a, #eba235);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 950px; /* distance from top */
+  left: 250px; /* distance from left */
+}
+
+.menu-card4 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content4 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content4 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content4 .highlight4 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content4 .price4 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card5 {
+  background: linear-gradient(45deg, #ff67ba, #a0038b);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 950px; /* distance from top */
+  left: 670px; /* distance from left */
+}
+
+.menu-card5 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content5 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content5 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content5 .highlight5 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content5 .price5 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card6 {
+  background: linear-gradient(45deg, #ffcf88, #f06d02);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 1100px; /* distance from top */
+  left: 30px; /* distance from left */
+}
+
+.menu-card6 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content6 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content6 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content6 .highlight6 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content6 .price6 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card7 {
+  background: linear-gradient(45deg, #f8f29c, #b4834c);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 1100px; /* distance from top */
+  left: 430px; /* distance from left */
+}
+
+.menu-card7 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content7 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content7 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content7 .highlight7 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content7 .price7 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.menu-card8 {
+  background: linear-gradient(45deg, #725b39, #ffc977);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+
+  position: absolute; /* ✅ use absolute instead of 'left' */
+  top: 1100px; /* distance from top */
+  left: 830px; /* distance from left */
+}
+
+.menu-card8 img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Text */
+.card-content8 h2 {
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card-content8 p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-content8 .highlight8 {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.card-content8 .price8 {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.textmenu {
+  position: absolute; /* stays in place */
+  top: 600px; /* space from top */
+  left: 490px; /* center horizontally */
+
+  font-family: "Dancing Script", cursive;
+  font-size: 4rem;
+  text-align: center;
+
+  /* Gradient text */
+  background: linear-gradient(#fff, #ffe8c5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* Styling */
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Add this new class to your CSS file */
+.menu-card,
+.menu-card2,
+.menu-card3,
+.menu-card4,
+.menu-card5,
+.menu-card6,
+.menu-card7,
+.menu-card8 {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 0s 0.3s; /* Added z-index transition delay and a more refined timing function */
+}
+
+/* Improved Hover effect: pop, slight tilt, and zoom */
+.menu-card:hover,
+.menu-card2:hover,
+.menu-card3:hover,
+.menu-card4:hover,
+.menu-card5:hover,
+.menu-card6:hover,
+.menu-card7:hover,
+.menu-card8:hover {
+  transform: scale(1.05) translateY(-8px) rotateZ(-1.5deg); /* Added a subtle rotation on the Z-axis */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); /* Slightly more pronounced shadow */
+  z-index: 10; /* Ensure the card stays above others during hover */
+}
+
+.third-page {
+  background-color: #ff884d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: flex-start; /* stick to top */
+  padding-top: 20px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.column {
+  float: left;
+  width: 33.3%;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  margin: 8px;
+}
+
+.about-section {
+  padding: 50px;
+  text-align: center;
+  color: white;
+}
+
+.abouttext {
+  font-family: "Dancing Script", cursive;
+  font-size: 5rem; /* bigger than before */
+  text-align: center;
+  margin: 0px;
+  background: linear-gradient(#fff, #ffe8c5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.container {
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 1200px; /* consistent layout width */
+  margin: 0 auto;
+}
+
+.card,
+.image3 {
+  border-radius: 20px;
+  width: 100%; /* keep images/cards responsive */
+  max-width: 350px; /* cap the size */
+}
+
+.title {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.5rem; /* closer to .abouttext for consistency */
+  margin: 10px 0;
+  background: linear-gradient(#fff, #ffe8c5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.button {
+  border: none;
+  outline: 0;
+  display: inline-block;
+  padding: 12px 20px; /* bigger buttons */
+  font-size: 1rem; /* readable */
+  background-color: #b4834c;
+  text-align: center;
+  cursor: pointer;
+  width: auto;
+  border-radius: 20px;
+  transition: background-color 0.3s;
+  align-items: center;
+}
+
+.button:hover {
+  background-color: #fcf37e;
+}
+
+@media screen and (max-width: 650px) {
+  .column {
+    width: 100%;
+    display: block;
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: 12px; /* space between icons */
+  align-items: center;
+}
+
+.social-links img {
+  width: 28px; /* adjust size */
+  height: 28px;
+  transition: transform 0.3s;
+}
+
+.social-links img:hover {
+  transform: scale(1.2); /* zoom effect on hover */
+}
+
+/* Center Contact Us button */
+
+/* Container zoom animation */
+.container {
+  padding: 0 16px;
+  border-radius: 20px;
+  overflow: hidden; /* keeps content inside rounded corners */
+  transition: transform 0.3s ease;
+}
+
+.container:hover {
+  transform: scale(1.05); /* zooms the whole container */
+}
+
+.container-inner {
+  transform: scale(0.95); /* counter-scale so inner content looks normal */
+  transform-origin: top left;
+}
+
+.image3:hover {
+  transform: scale(1.05) translateY(-8px) rotateZ(-1.5deg);
+}
+
+.image3 {
+  border-radius: 20px;
+  width: 100%;
+  max-width: 350px;
+  transform: scale(0.8); /* smaller */
+  transition: transform 0.3s ease;
+}
+
+.copyright {
+  text-align: center;
+  padding: 20px;
+  background-color: #df6e3a;
+  color: white;
+  font-size: 0.9rem;
+  position: absolute; /* sticks to bottom */
+  bottom: 0;
+  left: 0;
+  top: 2150px;
+  right: 0;
+  width: 100%; /* full width across screen */
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+/* tesst */
+
+.button-container {
+  display: flex;
+  gap: 15px;
+  margin: 50px;
+}
+
+.ButtonOrder,
+.ButtonContact {
+  border-radius: 12px;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: white;
+  transition: 0.3s;
+}
+
+.ButtonOrder {
+  background-color: #ff8a00;
+}
+.ButtonOrder:hover {
+  background-color: #ff6a00;
+}
+
+.ButtonContact {
+  background-color: #007bff;
+}
+.ButtonContact:hover {
+  background-color: #0056b3;
+}
+
+/* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Modal content */
+.modal-content {
+  background: #ff9900;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.confirm-btn {
+  background: #a76400;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+.confirm-btn:hover {
+  background: #ff7b00;
+}
+
+/* General text style for ALL cards */
+.card-content p,
+.card-content2 p,
+.card-content3 p,
+.card-content4 p,
+.card-content5 p,
+.card-content6 p,
+.card-content7 p,
+.card-content8 p {
+  color: white; /* make all text white */
+}
+
+/* General text style for ALL cards */
+.card-content h2,
+.card-content2 h2,
+.card-content3 h2,
+.card-content4 h2,
+.card-content5 h2,
+.card-content6 h2,
+.card-content7 h2,
+.card-content8 h2 {
+  color: rgb(252, 164, 0);
+  text-shadow: 1px 1px 3px rgb(0, 0, 0); /* make all text white */
+}
+
+.aboutname {
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 3px rgb(0, 0, 0); /* make all text white */
+}
+
+.desc {
+  color: white;
+}
+
+.popup {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup,
+.empty {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* 👈 makes sure it's always on top */
+}
+
+.popup-content,
+.Empty-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}

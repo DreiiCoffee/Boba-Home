@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="Images/logocute.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Boba's Home</title>
+    <script src="script.js" defer></script>
+
+  </head>
+
+  <script>import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+
+// Your Firebase config
+const firebaseConfig = {
+  apiKey: "AIzaSyBnUrs30auaIzsmYoYlVhNAOYcT8GyWejE",
+  authDomain: "boba-s-home.firebaseapp.com",
+  projectId: "boba-s-home",
+  storageBucket: "boba-s-home.firebasestorage.app",
+  messagingSenderId: "248514501576",
+  appId: "1:248514501576:web:c835560604a71208967efd",
+  measurementId: "G-JQR8JLJZT4",
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const homeLink = document.querySelector("#home-link");
+
+  homeLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelector("#home").scrollIntoView({
+      behavior: "smooth",
+    });
+  });
+});
+</script>
+  <body style="background-color: rgb(250, 158, 83)">
+    <header>
+      <div class="topnav">
+        <h1 class="logo-text">Boba's Home</h1>
+        <div class="nav-links">
+          <a  id ="home-link" href="#home">Home</a>
+          <a id="menu-link" href="#menu">Menu</a>
+          <a id ="about-link" href="#about">About</a>
+      </div>
+
+        <div class="social-links">
+    <a href="https://www.instagram.com/andrei_saurus/" target="_blank">
+      <img src="Social/Insta.png" alt="Instagram">
+    </a>
+    <a href="https://www.tiktok.com/@xiao5347" target="_blank">
+      <img src="Social/Tiktok.png" alt="TikTok">
+    </a>
+    <a href="https://discord.com" target="_blank">
+      <img src="Social/Discord.png" alt="Discord">
+    </a>
+  </div>
+</div>
+
+    </header>
+
+<section id="home"> 
+    <div class="BobaImage">
+      <img src="Images/Image Home.png" alt="Boba" />
+    </div>
+
+    <section class="BobasHomeText">
+      <div class="section-content">
+        <h2 class="Hook">Welcome to Boba's Home</h2>
+        <h3 class="Subtitle">Order our ORIGINAL Boba's </h3>
+        <p class="Description">
+          Refreshing teas, chewy pearls, and flavors you'll love welcome to
+          <em> Boba's Home </em> your new favorite boba stop!
+        </p>
+
+        <div class="button-container">
+    <button class="ButtonOrder" onclick="openModal('orderModal')">Order Now</button>
+    <button class="ButtonContact" onclick="openModal('contactModal')">Contact Us</button>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('orderModal')">&times;</span>
+      <h2>Place Your Order</h2>
+      <form>
+        <label>Choose Drink:</label>
+        <select>
+          <option>Boba's Original - PHP 85</option>
+          <option>Boba's Chocolate - PHP 75</option>
+          <option>Boba's Matcha - PHP 75</option>
+          <option>Boba's Coffee - PHP 80</option>
+          <option>Boba's Strawberry - PHP 80</option>
+          <option>Boba's C&C - PHP 80</option>
+          <option>Boba's Cream Coffee - PHP 80</option>
+          <option>Boba's Dark - PHP 80</option>
+        </select>
+
+        <label>Name:</label>
+<input id="name" type="text" oninput="this.value=this.value.replace(/[0-9]/g,'')" placeholder="Enter your name">
+
+<label>Contact Number:</label>
+<input id="contact" type="number" placeholder="Enter your contact number">
+
+<label>Address:</label>
+<textarea id="address" placeholder="Enter delivery address"></textarea>
+
+<label>Review Order:</label>
+<textarea id="review" placeholder="Any notes for your order?"></textarea>
+
+<button onclick="checkForm()" type="button" class="confirm-btn">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="popupBox" class="popup">
+  <div class="popup-content">
+    <h3>✅ Order Successful!</h3>
+    <p>Thank you for your order.</p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+ <div id="EmptyOrder" class="empty">
+  <div class="Empty-content">
+    <h3>❌ ERROR</h3>
+    <p>Please input each box.</p>
+    <button onclick="closeEmpty()">OK</button>
+  </div>
+</div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('contactModal')">&times;</span>
+      <h2>Contact Us</h2>
+      <p><b>Email:</b> bobashome@gmail.com</p>
+      <p><b>Phone:</b> +63 912 345 6789</p>
+      <p><b>Facebook:</b> @BobaHomePH</p>
+      <p><b>Instagram:</b> @bobashome</p>
+      <p><b>TikTok:</b> @bobashome</p>
+    </div>
+  </div>
+</section>
+</section>
+    <section
+  id="second-page"
+  style="height: 100vh; background-color: rgb(250, 158, 83)">
+
+<div class="textmenu">
+<h2> MENU </h2>
+</div>
+
+
+</div>
+  <div class="menu-card">
+    <img src="BobaImg/Boba's Original.png" alt="Boba Original">
+    <div class="card-content">
+      <h2>Boba’s Original</h2>
+      <p><span class="highlight">Boba’s Home</span> Original Boba styled recipe.</p>
+      <p class="price">PHP-85</p>
+    </div>
+  </div>
+
+  <div class="menu-card2"> 
+  <img src="BobaImg/Chocolate Boba.png" alt="Boba Choco">
+  <div class="card-content2">
+    <h2>Boba's Chocolate</h2>
+    <p><span class="highlight2">Boba’s Home</span> Original Chocolate styled recipe.</p>
+    <p class="price2">PHP-75</p>
+  </div>
+</div>
+
+<div class="menu-card3"> 
+  <img src="BobaImg/Coffee Boba.png" alt="Boba Coffee">
+  <div class="card-content3">
+    <h2>Boba's Matcha</h2>
+    <p><span class="highlight3">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price3">PHP-75</p>
+  </div>
+</div>
+
+<div class="menu-card4"> 
+  <img src="BobaImg/Coffee Boba.png" alt="Boba Cube">
+  <div class="card-content4">
+    <h2>Boba's Coffee</h2>
+    <p><span class="highlight4">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price4">PHP-80</p>
+  </div>
+</div>
+
+
+<div class="menu-card5"> 
+  <img src="BobaImg/Strawberry Boba.png" alt= "Boba Strawberry">
+  <div class="card-content5">
+    <h2>Boba's Strawberry</h2>
+    <p><span class="highlight5">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price5">PHP-80</p>
+  </div>
+</div>
+
+
+<div class="menu-card6"> 
+  <img src="BobaImg/Boba's Original.png" alt= "Boba Strawberry">
+  <div class="card-content6">
+    <h2>Boba's C&C</h2>
+    <p><span class="highlight6">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price6">PHP-80</p>
+  </div>
+</div>
+
+<div class="menu-card7"> 
+  <img src="BobaImg/Chocolate Boba.png" alt="Boba Strawberry">
+  <div class="card-content7">
+    <h2>Boba's Cream Coffee</h2>
+    <p><span class="highlight7">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price7">PHP-80</p>
+  </div>
+</div>
+
+<div class="menu-card8"> 
+  <img src="BobaImg/Chocolate Boba.png" alt="Boba Strawberry">
+  <div class="card-content8">
+    <h2>Boba's Dark</h2>
+    <p><span class="highlight8">Boba’s Home</span> Original Coffee styled recipe.</p>
+    <p class="price8">PHP-80</p>
+  </div>
+</div>
+
+
+
+
+</section>
+
+<section
+  id="third-page"
+  style="height: 100vh; background-color: rgb(250, 158, 83)">
+
+<div class="about-section">
+  <h1 class ="abouttext">About Us</h1>
+</div>
+
+<div class="row">
+  <div class="column">
+    <div class="card">
+      <img src="Person/jane doe.jpg" alt="Jane" style="width:100%" class ="image3">
+      <div class="container">
+        <h2 class ="aboutname">Jane Doe</h2>
+        <p class="title">CEO & Founder</p>
+        <p class ="desc" >I’m a detail-oriented and empathetic designer who loves to create intuitive and delightful user experiences.</p>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="card">
+      <img src="Person/mike ross.jpg" alt="Mike" style="width:100%" class ="image3">
+      <div class="container">
+        <h2  class ="aboutname">King James</h2>
+        <p class="title">Art Director</p>
+        <p class ="desc" >I’m a detail-oriented and empathetic designer who loves to create intuitive and delightful user experiences.</p>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="card">
+      <img src="Person/ryan gosling.jpg" alt="John" style="width:100%"  class="image3">
+      <div class="container">
+        <h2  class ="aboutname">Ryan Bowling</h2>
+        <p class="title">Designer</p>
+        <p class ="desc">I’m a detail-oriented and empathetic designer who loves to create intuitive and delightful user experiences.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="copyright"
+ >© 2025 Boba's Home. All rights reserved.</div>
+
+   </section>
+  </body>
+</html>
